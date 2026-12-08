@@ -6,6 +6,19 @@
 <title>The Little Shop — Handmade Bracelets &amp; More</title>
 <meta name="description" content="The Little Shop — handmade UV charm bracelets, tarot bracelets, and bundles by Scarlet Alchemist." />
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="LF2Z4DBCBSUXW"></script>
+<script>
+  // Wait for PayPal cart.js to load before wiring buttons (same fix as the Netlify shop)
+  function paypalWhenReady(fn) {
+    if (window.cartPaypal) { fn(); return; }
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (window.cartPaypal) { clearInterval(t); fn(); }
+      else if (tries > 50) { clearInterval(t); }
+    }, 100);
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -30,14 +43,9 @@
       </div>
     </div>
 
-    <!-- VIEW CART BUTTON
-         Replace the href="#" below with your PayPal hosted cart link,
-         or replace this whole <a> tag with PayPal's "View Cart" button code. -->
-    <a href="#"
-       class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 4.6c-.5 1 .2 2.4 1.4 2.4H19M9 22a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z" /></svg>
-      View Cart
-    </a>
+    <!-- VIEW CART — PayPal hosted cart, wired Dec 8, 2026 -->
+    <paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
+    <script>paypalWhenReady(function () { cartPaypal.Cart({ id: "pp-view-cart" }); });</script>
   </div>
 </header>
 
@@ -63,10 +71,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Tree of Life charm with ribbon &amp; wing — strength, hope, and a little flight. UV color-changing white beads.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="7VKL95TCEXRZ6"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "7VKL95TCEXRZ6" }); });</script>
         </div>
       </div>
     </article>
@@ -79,10 +85,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Ribbon &amp; wing charms — a gentle reminder to keep going and keep rising. UV color-changing white beads.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="ZE9LA8Y4DRV8C"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "ZE9LA8Y4DRV8C" }); });</script>
         </div>
       </div>
     </article>
@@ -95,10 +99,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Manifestation — you already have everything you need. Tarot charm on UV color-changing white beads.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="RZVDW7LZUV2ZW"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "RZVDW7LZUV2ZW" }); });</script>
         </div>
       </div>
     </article>
@@ -111,10 +113,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Awakening — hearing the call and rising to it. Tarot charm on UV color-changing white beads.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="V3KTNR9UDAT9C"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "V3KTNR9UDAT9C" }); });</script>
         </div>
       </div>
     </article>
@@ -127,10 +127,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Completion — a full circle, a new beginning. Tarot charm on UV color-changing white beads.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="NNRNJ598TVNYE"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "NNRNJ598TVNYE" }); });</script>
         </div>
       </div>
     </article>
@@ -143,10 +141,8 @@
         <p class="mt-1.5 text-sm text-stone-600">Balance and patience, for the book you're living in. Handmade charm bookmark.</p>
         <p class="mt-3 text-lg font-bold text-stone-900">$3.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
         <div class="mt-4">
-          <!-- PASTE PAYPAL BUTTON HTML HERE
-               Replace the placeholder button below with your PayPal "Add to Cart"
-               button code for this product. -->
-          <button type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-2.5 rounded-full transition">Add to Cart</button>
+          <paypal-add-to-cart-button data-id="4AQC4YFMQ2LS2"></paypal-add-to-cart-button>
+          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "4AQC4YFMQ2LS2" }); });</script>
         </div>
       </div>
     </article>
