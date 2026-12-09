@@ -1,186 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Little Shop — Handmade Bracelets &amp; More</title>
-<meta name="description" content="The Little Shop — handmade UV charm bracelets, tarot bracelets, and bundles by Scarlet Alchemist." />
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="LF2Z4DBCBSUXW"></script>
-<script>
-  // Wait for PayPal cart.js to load before wiring buttons (same fix as the Netlify shop)
-  function paypalWhenReady(fn) {
-    if (window.cartPaypal) { fn(); return; }
-    var tries = 0;
-    var t = setInterval(function () {
-      tries++;
-      if (window.cartPaypal) { clearInterval(t); fn(); }
-      else if (tries > 50) { clearInterval(t); }
-    }, 100);
-  }
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Little Shop | Scarlet Alchemist</title>
+<meta name="description" content="The Little Shop by Scarlet Alchemist — handmade charm bracelets, carnelian dropper bottles, and tarot pieces, made one at a time, with love, by Crystal.">
 <style>
-  body { font-family: 'Inter', system-ui, sans-serif; }
-  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  :root{
+    --mint:#d8f3dc;
+    --mint-soft:#e6f7ea;
+    --sky:#bde0fe;
+    --ink:#2f3a33;
+    --muted:#5c6b62;
+    --pink:#d6336c;
+    --rose:#c2255c;
+    --rose-dark:#9d1b4b;
+    --card:#ffffff;
+    --line:#bcdcc4;
+    --shadow:0 4px 18px rgba(47,90,64,.12);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--sky) 0%,#cfeef7 90px,#d9f2e3 260px,var(--mint) 55%,#cdeeda 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+  /* ---------- header ---------- */
+  header{position:relative;text-align:center;padding:56px 12px 8px;overflow:hidden}
+  .tree-accent{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:340px;height:340px;opacity:.16;pointer-events:none}
+  header h1{
+    position:relative;
+    font-family:'Segoe Script','Brush Script MT','Lucida Handwriting','Apple Chancery',cursive;
+    font-size:clamp(2.6rem,9vw,3.6rem);
+    line-height:1.1;margin:0 0 4px;color:#33523f;font-weight:700;
+  }
+  header .brand{position:relative;font-family:Georgia,serif;letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+  .price-strip{
+    position:relative;margin:22px auto 0;display:inline-block;
+    background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-size:.98rem;
+  }
+  .intro{position:relative;text-align:center;margin:26px auto 6px;max-width:560px}
+  .intro p{margin:0 0 8px;font-size:1.08rem;line-height:1.55}
+  .notice{
+    max-width:620px;margin:18px auto 0;background:#fff8e6;border:1px solid #f0d9a0;border-radius:14px;
+    padding:12px 16px;font-size:.98rem;line-height:1.5;text-align:center;
+  }
+  /* ---------- sections ---------- */
+  section{margin-top:38px}
+  h2{
+    font-family:'Segoe Script','Brush Script MT','Lucida Handwriting','Apple Chancery',cursive;
+    font-size:clamp(1.7rem,6vw,2.1rem);color:#33523f;text-align:center;margin:0 0 4px;
+  }
+  .section-sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:1rem}
+  /* ---------- kit ---------- */
+  .kit{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:22px 20px 24px;text-align:center;max-width:560px;margin:0 auto;
+  }
+  .kit img{width:100%;height:auto;display:block;border-radius:14px}
+  .kit h3{font-family:'Segoe Script','Brush Script MT','Lucida Handwriting','Apple Chancery',cursive;font-size:1.6rem;color:#33523f;margin:16px 0 2px}
+  .kit .price{font-size:1.5rem;font-weight:700;color:var(--pink)}
+  .kit .ship{font-size:.92rem;color:var(--muted);margin:2px 0 12px}
+  .kit p{margin:0 0 10px;line-height:1.55;font-size:1rem}
+  .kit ul{list-style:none;padding:0;margin:12px 0 0;text-align:left;display:inline-block}
+  .kit ul li{margin:0 0 7px;line-height:1.5;padding-left:22px;position:relative}
+  .kit ul li::before{content:"❤";position:absolute;left:0;top:0;font-size:.8rem;color:var(--pink)}
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media (min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:16px 16px 20px;display:flex;flex-direction:column;
+  }
+  .card img{width:100%;height:auto;display:block;border-radius:14px;background:#f2f7f2}
+  .card h3{font-size:1.18rem;margin:14px 0 2px;line-height:1.3}
+  .card .blurb{margin:0 0 10px;color:var(--muted);font-size:.95rem;line-height:1.45}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin:2px 0 0}
+  .price-row .price{font-size:1.45rem;font-weight:700;color:var(--pink)}
+  .price-row .stock{font-size:.95rem;color:var(--muted)}
+  .ship{font-size:.88rem;color:var(--muted);margin:1px 0 12px}
+  .buy{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+  .buy-label{font-size:.95rem;font-weight:700;text-align:center;margin:0}
+  .btn{
+    display:block;text-align:center;text-decoration:none;cursor:pointer;
+    background:var(--rose);color:#fff;border:none;border-radius:999px;
+    padding:12px 14px;font-size:1rem;font-family:Georgia,serif;line-height:1.35;
+  }
+  .btn:hover{background:var(--rose-dark)}
+  .btn[disabled],.btn.disabled{
+    background:#d8ddd8;color:#6b756c;cursor:not-allowed;
+  }
+  .kit-note{font-size:.88rem;color:var(--muted);line-height:1.45;margin:0;text-align:center}
+  .kit-note a{color:var(--rose)}
+  /* ---------- coming soon ---------- */
+  .soon{
+    background:var(--card);border:1px dashed var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:20px;text-align:center;max-width:560px;margin:0 auto;
+  }
+  .soon img{width:100%;height:auto;display:block;border-radius:14px}
+  .soon p{line-height:1.55;margin:14px 0 0}
+  /* ---------- how buying works ---------- */
+  .steps{max-width:620px;margin:0 auto;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:20px;padding:8px 22px 18px}
+  .steps ol{margin:0;padding-left:22px}
+  .steps li{margin:14px 0;line-height:1.55}
+  .steps a{color:var(--rose)}
+  /* ---------- footer ---------- */
+  footer{text-align:center;color:var(--muted);margin-top:44px;font-size:.95rem;line-height:1.6}
+  footer a{color:var(--rose)}
 </style>
+<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="LF2Z4DBCBSUXW"></script>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased">
+<body>
+<div class="wrap">
 
-<!-- ================= HEADER ================= -->
-<header class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <!-- LOGO PLACEHOLDER: swap this circle for your logo image -->
-      <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-display text-2xl font-semibold shrink-0">S</div>
-      <div>
-        <!-- SHOP NAME: edit below -->
-        <h1 class="font-display text-2xl leading-none font-semibold text-stone-900">The Little Shop</h1>
-        <!-- TAGLINE: edit below -->
-        <p class="text-xs sm:text-sm text-stone-500 mt-1">Handmade bracelets, charms &amp; little magic</p>
-      </div>
+  <header>
+    <svg class="tree-accent" viewBox="0 0 340 340" aria-hidden="true">
+      <g fill="none" stroke="#4d8a68" stroke-width="3" stroke-linecap="round">
+        <circle cx="170" cy="120" r="86" stroke="#5b9bd5" stroke-width="2.5"/>
+        <path d="M170 300 L170 190"/>
+        <path d="M170 230 C150 210 130 205 112 200"/>
+        <path d="M170 230 C190 210 210 205 228 200"/>
+        <path d="M170 190 C155 165 140 158 122 152"/>
+        <path d="M170 190 C185 165 200 158 218 152"/>
+        <path d="M170 160 C170 140 168 128 170 112"/>
+        <path d="M170 300 C150 318 132 322 116 326"/>
+        <path d="M170 300 C190 318 208 322 224 326"/>
+        <path d="M170 300 C170 316 168 324 170 332"/>
+      </g>
+      <g fill="#6aab7f" opacity=".8">
+        <circle cx="120" cy="96" r="7"/><circle cx="150" cy="66" r="8"/><circle cx="186" cy="60" r="7"/>
+        <circle cx="218" cy="86" r="8"/><circle cx="232" cy="122" r="6"/><circle cx="108" cy="128" r="6"/>
+        <circle cx="170" cy="100" r="5"/>
+      </g>
+      <g fill="#5b9bd5" opacity=".8">
+        <circle cx="138" cy="80" r="4"/><circle cx="200" cy="72" r="4"/><circle cx="168" cy="130" r="4"/>
+      </g>
+    </svg>
+    <h1>The Little Shop</h1>
+    <div class="brand">Scarlet Alchemist</div>
+    <div class="price-strip">Bracelets $5 &nbsp;·&nbsp; Full bundles $10 &nbsp;·&nbsp; Bookmark $3 &nbsp;·&nbsp; + $2.25 flat shipping</div>
+    <div class="intro">
+      <p>Handmade charm bracelets, carnelian dropper bottles, and tarot pieces.</p>
+      <p>Made one at a time, with love, by Crystal.</p>
+      <p>The white beads are UV color-changing — they turn pink, purple, or blue in the sun.</p>
+      <p>Everything you see here is handmade and ready to ship to you.</p>
     </div>
+    <div class="notice">
+      Ready to buy now: every bracelet and the Temperance bookmark — bracelet only or as a full bundle.
+    </div>
+    <div style="text-align:center;margin-top:14px;">
+      <paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
+    </div>
+    <script>
+      // Wait for PayPal's cart script to load before setting up the buttons.
+      // If the setup ran before cart.js arrived, the buttons would stay blank.
+      function paypalWhenReady(fn) {
+        if (window.cartPaypal) { fn(); return; }
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          if (window.cartPaypal) { clearInterval(timer); fn(); }
+          else if (tries > 100) { clearInterval(timer); }
+        }, 100);
+      }
+      paypalWhenReady(function () { cartPaypal.Cart({ id: "pp-view-cart" }); });
+    </script>
+  </header>
 
-    <!-- VIEW CART — PayPal hosted cart, wired Dec 8, 2026 -->
-    <paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
-    <script>paypalWhenReady(function () { cartPaypal.Cart({ id: "pp-view-cart" }); });</script>
-  </div>
-</header>
-
-<main class="max-w-6xl mx-auto px-4 sm:px-6">
-
-  <!-- ================= INTRO ================= -->
-  <section class="text-center py-10 sm:py-14">
-    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-stone-900">Little treasures, made by hand</h2>
-    <p class="mt-3 text-stone-600 max-w-xl mx-auto">Every bracelet is handmade with love. White beads are UV color-changing — they turn pink, purple, and blue in the sun.</p>
-    <p class="mt-2 text-sm font-medium text-emerald-700">Bracelets $5 &nbsp;·&nbsp; Full Bundles $10 &nbsp;·&nbsp; Flat $2.25 shipping</p>
+  <!-- Featured full bundle: description only, no buy button -->
+  <section>
+    <h2>The Full Bundle</h2>
+    <p class="section-sub">Everything in the set, together.</p>
+    <div class="kit">
+      <img src="assets/kit.jpg" alt="The full kit: Tree of Life ribbon and wing bracelet, crystal dropper bottle with carnelian crystals, mini Human Design chart, and affirmation card">
+      <h3>The Full Bundle</h3>
+      <div class="price">$10.00</div>
+      <div class="ship">+ $2.25 flat shipping</div>
+      <p>One bracelet, one crystal dropper bottle, and the little extras that make it yours.</p>
+      <ul>
+        <li>A handmade charm bracelet</li>
+        <li>A crystal dropper bottle with carnelian crystals inside — the bottle is empty, ready for you to add your own essential oil or fragrance</li>
+        <li>An affirmation card matched to your Human Design type</li>
+        <li>A mini Human Design chart</li>
+      </ul>
+      <p>Carnelian is known as a stone of warmth, courage, and creativity — a little fire to carry with you.</p>
+      <p>The affirmation card and mini chart are made for you — just include your birth information (birth date, time, and place of birth) when you order a bundle.</p>
+    </div>
   </section>
 
-  <!-- ================= PRODUCT GRID ================= -->
-  <!-- 1 column on smallest screens, 2 on mobile, 3 on desktop -->
-  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-14">
+  <!-- Charm bracelets -->
+  <section>
+    <h2>Charm Bracelets</h2>
+    <p class="section-sub">Frosted white UV beads, iridescent dark beads, black cord.</p>
+    <div class="grid">
 
-    <!-- ===== PRODUCT 1 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <!-- PRODUCT PHOTO: real cropped photo, stored in the repo under assets/ -->
-      <img src="assets/bracelet-tree-ribbon-wing.jpg" alt="Tree of Life Ribbon and Wing bracelet" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">Tree of Life · Ribbon &amp; Wing Bracelet</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Tree of Life charm with ribbon &amp; wing — strength, hope, and a little flight. UV color-changing white beads.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4">
-          <paypal-add-to-cart-button data-id="7VKL95TCEXRZ6"></paypal-add-to-cart-button>
-          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "7VKL95TCEXRZ6" }); });</script>
+      <article class="card">
+        <img src="assets/bracelet-tree-ribbon-wing.jpg" alt="Tree of Life, ribbon and wing charm bracelet">
+        <h3>Tree of Life · Ribbon &amp; Wing</h3>
+        <p class="blurb">Tree of life charm, pink ribbon, and a little wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">3 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="7VKL95TCEXRZ6"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "7VKL95TCEXRZ6" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- ===== PRODUCT 2 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <img src="assets/bracelet-ribbon-wing.jpg" alt="Ribbon and Wing bracelet" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">Ribbon &amp; Wing Bracelet</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Ribbon &amp; wing charms — a gentle reminder to keep going and keep rising. UV color-changing white beads.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4">
-          <paypal-add-to-cart-button data-id="ZE9LA8Y4DRV8C"></paypal-add-to-cart-button>
-          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "ZE9LA8Y4DRV8C" }); });</script>
+      <article class="card">
+        <img src="assets/bracelet-ribbon-wing.jpg" alt="Ribbon and wing charm bracelet">
+        <h3>Ribbon &amp; Wing</h3>
+        <p class="blurb">Pink ribbon and a little wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">3 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="ZE9LA8Y4DRV8C"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "ZE9LA8Y4DRV8C" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- ===== PRODUCT 3 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <img src="assets/tarot-magician.jpg" alt="The Magician tarot charm bracelet" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">The Magician UV Charm Bracelet</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Manifestation — you already have everything you need. Tarot charm on UV color-changing white beads.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4 space-y-3">
-          <div>
-            <p class="mb-1.5 text-sm font-semibold text-stone-800">Bracelet only — $5.00</p>
-            <paypal-add-to-cart-button data-id="RZVDW7LZUV2ZW"></paypal-add-to-cart-button>
-            <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "RZVDW7LZUV2ZW" }); });</script>
-          </div>
-          <div>
-            <p class="mb-1.5 text-sm font-semibold text-stone-800">Full Bundle — $10.00 <span class="font-normal text-stone-500">(bracelet + chart, card &amp; bottle)</span></p>
-            <paypal-add-to-cart-button data-id="6WUX7AN3R7F9N"></paypal-add-to-cart-button>
-            <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "6WUX7AN3R7F9N" }); });</script>
-          </div>
+    </div>
+  </section>
+
+  <!-- Tarot bracelets -->
+  <section>
+    <h2>Tarot Bracelets</h2>
+    <p class="section-sub">One of each card — when it&rsquo;s gone, it&rsquo;s gone.</p>
+    <div class="grid">
+
+      <article class="card">
+        <img src="assets/tarot-magician.jpg" alt="The Magician tarot card charm bracelet">
+        <h3>The Magician</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+          <p class="buy-label">Bracelet only — $5.00</p>
+          <paypal-add-to-cart-button data-id="RZVDW7LZUV2ZW"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "RZVDW7LZUV2ZW" }); });
+          </script>
+          <p class="buy-label">Full Bundle — $10.00</p>
+          <paypal-add-to-cart-button data-id="6WUX7AN3R7F9N"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "6WUX7AN3R7F9N" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- ===== PRODUCT 4 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <img src="assets/tarot-judgement.jpg" alt="Judgement tarot charm bracelet" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">Judgement UV Charm Bracelet</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Awakening — hearing the call and rising to it. Tarot charm on UV color-changing white beads.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4">
+      <article class="card">
+        <img src="assets/tarot-hermit.jpg" alt="The Hermit tarot card charm bracelet">
+        <h3>The Hermit</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="NHVJ7JA26PKSQ"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "NHVJ7JA26PKSQ" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/tarot-hanged-man.jpg" alt="The Hanged Man tarot card charm bracelet">
+        <h3>The Hanged Man</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="EXNLQKLLKSZW2"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "EXNLQKLLKSZW2" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/tarot-chariot.jpg" alt="The Chariot tarot card charm bracelet">
+        <h3>The Chariot</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="X2ZN3T3VXTC42"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "X2ZN3T3VXTC42" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/tarot-wheel.jpg" alt="Wheel of Fortune tarot card charm bracelet">
+        <h3>Wheel of Fortune</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="EL7U26AFJSHUQ"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "EL7U26AFJSHUQ" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/tarot-judgement.jpg" alt="Judgement tarot card charm bracelet">
+        <h3>Judgement</h3>
+        <p class="blurb">Awakening — hearing the call and rising to it.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
           <paypal-add-to-cart-button data-id="V3KTNR9UDAT9C"></paypal-add-to-cart-button>
-          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "V3KTNR9UDAT9C" }); });</script>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "V3KTNR9UDAT9C" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- ===== PRODUCT 5 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <img src="assets/tarot-world.jpg" alt="The World tarot charm bracelet" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">The World UV Charm Bracelet</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Completion — a full circle, a new beginning. Tarot charm on UV color-changing white beads.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$5.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4">
-          <paypal-add-to-cart-button data-id="NNRNJ598TVNYE"></paypal-add-to-cart-button>
-          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "NNRNJ598TVNYE" }); });</script>
+      <article class="card">
+        <img src="assets/tarot-world.jpg" alt="The World tarot card charm bracelet">
+        <h3>The World</h3>
+        <p class="blurb">Tarot card charm + wing.</p>
+        <div class="price-row"><span class="price">$5.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="NNRNJ598TVNYE"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "NNRNJ598TVNYE" }); });
+          </script>
+          <p class="kit-note">Ordering a bundle? Email your birth information (birth date, time, and place of birth) to <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a> so your affirmation card and mini chart can be made for you.</p>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- ===== PRODUCT 6 ===== -->
-    <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden border border-stone-100">
-      <img src="assets/bookmark-temperance.jpg" alt="Temperance bookmark" class="w-full aspect-square object-cover" loading="lazy" />
-      <div class="p-5">
-        <h3 class="font-display text-xl font-semibold text-stone-900">Temperance Bookmark</h3>
-        <p class="mt-1.5 text-sm text-stone-600">Balance and patience, for the book you're living in. Handmade charm bookmark.</p>
-        <p class="mt-3 text-lg font-bold text-stone-900">$3.00 <span class="text-xs font-medium text-stone-500">+ $2.25 flat shipping</span></p>
-        <div class="mt-4">
-          <paypal-add-to-cart-button data-id="4AQC4YFMQ2LS2"></paypal-add-to-cart-button>
-          <script>paypalWhenReady(function () { cartPaypal.AddToCart({ id: "4AQC4YFMQ2LS2" }); });</script>
-        </div>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- To add more products, copy any <article> ... </article> block above,
-       paste it inside this <section>, and change the name, description,
-       price, image, and PayPal button for the new product. -->
-
-  <!-- ================= BUNDLE NOTE ================= -->
-  <section class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 sm:p-8 text-center mb-14">
-    <h2 class="font-display text-2xl font-semibold text-stone-900">Make it a Full Bundle — $10</h2>
-    <p class="mt-2 text-stone-600 max-w-lg mx-auto">Any bracelet as a bundle also includes a crystal dropper bottle, an affirmation card matched to your Human Design type, and a mini Human Design chart.</p>
-    <p class="mt-2 text-sm text-stone-500">Bundle buyers email their birth information (birth date, time, and place of birth) to scarletalchemistqhd@gmail.com after ordering.</p>
-  </section>
-
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer class="border-t border-stone-200 bg-white">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-4">
-    <div>
-      <p class="font-display text-lg font-semibold text-stone-900">The Little Shop</p>
-      <!-- CONTACT INFO: edit below -->
-      <p class="text-sm text-stone-500 mt-1">Questions? Email scarletalchemistqhd@gmail.com · Eagle Mountain, Utah</p>
     </div>
-    <p class="text-xs text-stone-400 mt-4 sm:mt-0">© 2026 The Little Shop · Scarlet Alchemist · Secure checkout with PayPal</p>
-  </div>
-</footer>
+  </section>
 
+  <!-- Bookmark -->
+  <section>
+    <h2>Bookmark</h2>
+    <p class="section-sub">For the readers.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="assets/bookmark-temperance.jpg" alt="Temperance tarot card bookmark with red ribbon and beads">
+        <h3>Temperance Tarot Bookmark</h3>
+        <p class="blurb">Black bookmark, red ribbon with black and frosted beads, Temperance charm.</p>
+        <div class="price-row"><span class="price">$3.00</span><span class="stock">Only 1 available</span></div>
+        <div class="ship">+ $2.25 flat shipping</div>
+        <div class="buy">
+<paypal-add-to-cart-button data-id="4AQC4YFMQ2LS2"></paypal-add-to-cart-button>
+          <script>
+            paypalWhenReady(function () { cartPaypal.AddToCart({ id: "4AQC4YFMQ2LS2" }); });
+          </script>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Coming soon -->
+  <section>
+    <h2>Coming Soon</h2>
+    <p class="section-sub">Loose charms, waiting for their bracelets.</p>
+    <div class="soon">
+      <img src="assets/loose-charms.jpg" alt="Loose tarot charms: The Tower, Strength, The Emperor, and The Sun">
+      <p>The Sun, Strength, The Emperor, and The Tower — coming soon on a bracelet.</p>
+    </div>
+  </section>
+
+  <!-- How buying works -->
+  <section>
+    <h2>How Buying Works</h2>
+    <div class="steps">
+      <ol>
+        <li>Pick your bracelet — every one is one of a kind.</li>
+        <li>Choose bracelet only, or the full bundle with the carnelian bottle, affirmation card, and mini chart.</li>
+        <li>Pay with PayPal — $2.25 flat shipping — and your order ships in a little black padded envelope.</li>
+        <li>Don&rsquo;t know your Human Design? Go here — the <a href="https://scarlet-alchemist.com" target="_blank" rel="noopener">Scarlet Alchemist page</a> and the <a href="https://silly-hotteok-28c71c.netlify.app" target="_blank" rel="noopener">free Human Design app</a>. Run your free chart, then include your birth information (birth date, time, and place of birth) when you order a bundle.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>$2.25 flat shipping.<br>
+    The Little Shop · Scarlet Alchemist<br>
+    Questions? Email <a href="mailto:scarletalchemistqhd@gmail.com">scarletalchemistqhd@gmail.com</a></p>
+  </footer>
+
+</div>
+<script>
+  // Keep "coming soon" buttons from doing anything, even if tapped.
+  document.querySelectorAll('button[disabled]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+</script>
 </body>
 </html>
